@@ -1,0 +1,89 @@
+<div class="container">
+  <h2>Gestión de Socios</h2>
+
+  <div class="form-card">
+    <h3>{{ modoEdicion ? 'Editar Socio' : 'Nuevo Socio' }}</h3>
+    <input
+      [(ngModel)]="nuevoSocio.nombre"
+      (keydown)="soloLetras($event)"
+      (paste)="limpiarPegado($event, 'nombre')"
+      placeholder="Nombre completo" />
+    <input
+      [(ngModel)]="nuevoSocio.dni"
+      (keydown)="soloNumeros($event)"
+      (paste)="limpiarPegado($event, 'dni')"
+      placeholder="DNI" />
+    <input
+      [(ngModel)]="nuevoSocio.telefono"
+      (keydown)="soloNumeros($event)"
+      (paste)="limpiarPegado($event, 'telefono')"
+      placeholder="Teléfono" />
+    <button
+      class="btn-primary"
+      [disabled]="!nuevoSocio.nombre || !nuevoSocio.dni || !nuevoSocio.telefono"
+      (click)="modoEdicion ? guardarEdicion() : agregarSocio()">
+      {{ modoEdicion ? 'Guardar cambios' : 'Agregar socio' }}
+    </button>
+  </div>
+
+  <div class="buscador">
+    <input
+      [(ngModel)]="busqueda"
+      (ngModelChange)="onBusqueda()"
+      placeholder="Buscar por nombre o DNI..." />
+  </div>
+    <div class="acciones-excel">
+      <button class="btn-excel" (click)="exportarExcel()">⬇ Exportar Excel</button>
+      <label class="btn-excel btn-importar">
+        ⬆ Importar Excel
+        <input type="file" accept=".xlsx,.csv" (change)="importarExcel($event)" hidden />
+      </label>
+    </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>DNI</th>
+        <th>Teléfono</th>
+        <th>Fecha de alta</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let socio of sociosPaginados">
+        <td>{{ socio.nombre }}</td>
+        <td>{{ socio.dni }}</td>
+        <td>{{ socio.telefono }}</td>
+        <td>{{ socio.fecha_alta }}</td>
+        <td>
+          <span class="badge" [ngClass]="getEstadoSocio(socio.id!)">
+            {{ getEstadoSocio(socio.id!) === 'activo' ? 'Activo' : 'Vencido' }}
+          </span>
+        </td>
+        <td>
+          <button class="btn-cuotas" (click)="verCuotas(socio.id!)">Cuotas</button>
+          <button class="btn-edit" (click)="editarSocio(socio)">Editar</button>
+          <button class="btn-delete" (click)="eliminarSocio(socio.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="paginacion" *ngIf="totalPaginas > 1">
+    <button class="btn-pag" (click)="paginaAnterior()" [disabled]="paginaActual === 1">← Anterior</button>
+    <span>Página {{ paginaActual }} de {{ totalPaginas }}</span>
+    <button class="btn-pag" (click)="paginaSiguiente()" [disabled]="paginaActual === totalPaginas">Siguiente →</button>
+  </div>
+
+  <p class="total-socios">Total de socios: {{ sociosFiltrados.length }}</p>
+
+  <div class="modal-overlay" *ngIf="modalVisible">
+  <div class="modal">
+    <p>{{ modalMensaje }}</p>
+    <div class="modal-acciones">
+      <button class="btn-cancelar" (click)="cancelarModal()">Cancelar</button>
+      <button class="btn-delete" (click)="confirmarModal()">Confirmar</button>
+    </div>
+  </div>
+</div>

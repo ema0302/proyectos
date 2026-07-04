@@ -1,0 +1,33 @@
+<div class="container" (click)="enfocar()">
+  <h2>Control de Acceso</h2>
+
+  <div class="input-container">
+    <input
+      #dniInput
+      type="text"
+      [(ngModel)]="dni"
+      (keydown)="verificar($event)"
+      placeholder="Pasá el DNI por el lector..."
+      class="dni-input" />
+  </div>
+
+  <div class="resultado activo" *ngIf="resultado?.activo">
+    <div class="icono">✅</div>
+    <div class="nombre">{{ resultado?.nombre }}</div>
+    <div class="estado-texto">Acceso permitido</div>
+  </div>
+
+  <div class="resultado vencido" *ngIf="resultado !== undefined && resultado !== null && !resultado.activo">
+    <div class="icono">❌</div>
+    <div class="nombre">{{ resultado?.nombre }}</div>
+    <div class="estado-texto">Cuota vencida</div>
+  </div>
+
+  <div class="resultado vencido" *ngIf="noEncontrado">
+    <div class="icono">❓</div>
+    <div class="nombre">Socio no encontrado</div>
+    <div class="estado-texto">DNI no registrado</div>
+  </div>
+
+  <p class="hint">Hacé clic en la pantalla y pasá el DNI por el lector</p>
+</div>

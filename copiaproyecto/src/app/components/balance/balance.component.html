@@ -1,0 +1,31 @@
+<div class="container">
+  <h2>Balance</h2>
+
+  <div *ngIf="!cargando">
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <p class="tarjeta-label">Ingresos {{ mesActualNombre }}</p>
+        <p class="tarjeta-monto">${{ ingresosMesActual | number }}</p>
+      </div>
+      <div class="tarjeta">
+        <p class="tarjeta-label">Ingresos {{ mesAnteriorNombre }}</p>
+        <p class="tarjeta-monto">${{ ingresosMesAnterior | number }}</p>
+      </div>
+      <div class="tarjeta" [ngClass]="diferenciaPositiva ? 'positivo' : 'negativo'">
+        <p class="tarjeta-label">Diferencia</p>
+        <p class="tarjeta-monto">
+          {{ diferenciaPositiva ? '▲' : '▼' }}
+          ${{ diferencia | number:'1.0-0' }}
+        </p>
+      </div>
+    </div>
+
+    <div class="grafico-container" *ngIf="ingresosMesActual > 0 || ingresosMesAnterior > 0">
+      <canvas #grafico></canvas>
+    </div>
+
+    <p class="vacio" *ngIf="ingresosMesActual === 0 && ingresosMesAnterior === 0">
+      No hay ingresos registrados todavía.
+    </p>
+  </div>
+</div>

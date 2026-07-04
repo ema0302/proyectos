@@ -1,0 +1,133 @@
+.container {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+h2 {
+  font-size: 48px;
+  color: var(--accent);
+  text-transform: uppercase;
+  border-left: 6px solid var(--accent);
+  padding-left: 16px;
+}
+
+.btn-socios {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  padding: 10px 20px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.btn-socios:hover {
+  background-color: var(--border-color);
+}
+
+.tabla-card {
+  background-color: var(--bg-secondary);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: var(--accent);
+  color: #0f0f0f;
+}
+
+thead th {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.15s;
+}
+
+tbody tr:hover {
+  background-color: var(--bg-tertiary);
+}
+
+tbody td {
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.vencido {
+  background-color: #4d1e1e;
+  color: #e74c3c;
+}
+
+.por-vencer {
+  background-color: #4d3d1e;
+  color: var(--accent);
+}
+
+.btn-cuotas {
+  background-color: #27ae60;
+  color: white;
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.btn-cuotas:hover {
+  background-color: #219a52;
+}
+
+.todo-bien {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 80px;
+  gap: 16px;
+}
+
+.icono {
+  font-size: 64px;
+}
+
+.todo-bien p {
+  font-size: 20px;
+  color: var(--text-muted);
+}
+
+.btn-whatsapp {
+  background-color: #25d366;
+  color: white;
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 6px;
+  margin-left: 8px;
+}
+
+.btn-whatsapp:hover {
+  background-color: #1ebe5d;
+}

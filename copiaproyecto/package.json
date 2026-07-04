@@ -1,0 +1,98 @@
+{
+  "name": "programa-gimnasio",
+  "productName": "Programa Gimnasio",
+  "version": "1.0.0",
+  "main": "electron/main.js",
+  "scripts": {
+    "ng": "ng",
+    "start": "electron-forge start",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "electron": "electron .",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "build:angular": "ng build",
+    "build:electron": "ng build --base-href ./ && npx electron-builder --win --x64",
+    "start:prod": "npm run build:angular && electron ."
+  },
+  "private": true,
+  "packageManager": "npm@11.13.0",
+  "dependencies": {
+    "@angular/animations": "^21.2.17",
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "better-sqlite3": "^12.11.1",
+    "chart.js": "^4.5.1",
+    "electron-squirrel-startup": "^1.0.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.13",
+    "@angular/cli": "^21.2.13",
+    "@angular/compiler-cli": "^21.2.0",
+    "@electron-forge/cli": "^7.11.2",
+    "@electron-forge/maker-deb": "^7.11.2",
+    "@electron-forge/maker-rpm": "^7.11.2",
+    "@electron-forge/maker-squirrel": "^7.11.2",
+    "@electron-forge/maker-zip": "^7.11.2",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.11.2",
+    "@electron-forge/plugin-fuses": "^7.11.2",
+    "@electron/fuses": "^1.8.0",
+    "electron": "^43.0.0",
+    "electron-builder": "^26.15.3",
+    "electron-packager": "^17.1.2",
+    "electron-rebuild": "^3.2.9",
+    "jsdom": "^28.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
+  },
+  "build": {
+    "appId": "com.tuapp.gimnasio",
+    "productName": "Programa Gimnasio",
+    "files": [
+      "electron/**/*",
+      "dist/gimnasio-app/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/gimnasio-app",
+        "to": "dist/gimnasio-app"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "electron/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "forge": {
+    "packagerConfig": {
+      "name": "Mi Gimnasio",
+      "icon": "electron/assets/icon",
+      "ignore": [
+        "/src",
+        "/\\.angular",
+        "/node_modules/.cache",
+        "/\\.git"
+      ]
+    },
+    "makers": [
+      {
+        "name": "@electron-forge/maker-squirrel",
+        "config": {}
+      }
+    ]
+  }
+}

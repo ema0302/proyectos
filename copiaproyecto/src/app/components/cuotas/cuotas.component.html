@@ -1,0 +1,69 @@
+<div class="container">
+  <button class="btn-volver" (click)="volver()">← Volver a socios</button>
+
+  <h2>Cuotas de {{ socio?.nombre }}</h2>
+
+  <div class="form-card">
+    <h3>Registrar Pago</h3>
+    <div class="form-row">
+      <select [(ngModel)]="nuevaCuota.mes">
+        <option *ngFor="let mes of meses; let i = index" [value]="i + 1">
+          {{ mes }}
+        </option>
+      </select>
+      <input
+        type="number"
+        [(ngModel)]="nuevaCuota.anio"
+        placeholder="Año" />
+      <input
+        type="number"
+        [(ngModel)]="nuevaCuota.monto"
+        placeholder="Monto $" />
+      <input
+        type="date"
+        [(ngModel)]="nuevaCuota.fecha_pago" />
+    </div>
+    <button
+      class="btn-primary"
+      [disabled]="!nuevaCuota.monto || nuevaCuota.monto <= 0"
+      (click)="agregarCuota()">
+      Registrar pago
+    </button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Período</th>
+        <th>Monto</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cuota of cuotas">
+        <td>{{ getPeriodo(cuota.fecha_pago) }}</td>
+        <td>${{ cuota.monto }}</td>
+        <td>
+          <span class="badge pagado">{{ cuota.estado }}</span>
+        </td>
+        <td>
+          <button class="btn-delete" (click)="eliminarCuota(cuota.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="vacio" *ngIf="cuotas.length === 0">
+    Este socio no tiene cuotas registradas todavía.
+  </p>
+
+  <div class="modal-overlay" *ngIf="modalVisible">
+  <div class="modal">
+    <p>{{ modalMensaje }}</p>
+    <div class="modal-acciones">
+      <button class="btn-cancelar" (click)="cancelarModal()">Cancelar</button>
+      <button class="btn-delete" (click)="confirmarModal()">Confirmar</button>
+    </div>
+  </div>
+</div>

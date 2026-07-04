@@ -1,0 +1,47 @@
+<div class="container">
+  <div class="header">
+    <h2>Estado</h2>
+    <button class="btn-socios" (click)="irASocios()">Ver todos los socios</button>
+  </div>
+
+  <div *ngIf="!cargando">
+    <div class="seccion" *ngIf="sociosConProblemas.length > 0; else sinProblemas">
+      <div class="tabla-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Socio</th>
+              <th>DNI</th>
+              <th>Vencimiento</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of sociosConProblemas">
+              <td>{{ item.socio.nombre }}</td>
+              <td>{{ item.socio.dni }}</td>
+              <td>{{ formatearFecha(item.fechaVencimiento) }}</td>
+              <td>
+                <span class="badge" [ngClass]="item.estado === 'vencido' ? 'vencido' : 'por-vencer'">
+                  {{ item.estado === 'vencido' ? 'Vencido' : 'Por vencer' }}
+                </span>
+              </td>
+              <td>
+                <button class="btn-cuotas" (click)="verCuotas(item.socio.id!)">Ver cuotas</button>
+                <button class="btn-whatsapp" (click)="enviarWhatsApp(item)">WhatsApp</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <ng-template #sinProblemas>
+      <div class="todo-bien">
+        <span class="icono">✅</span>
+        <p>¡Todos los socios tienen sus cuotas al día!</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

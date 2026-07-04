@@ -1,0 +1,17 @@
+<nav class="navbar">
+  <div class="navbar-brand">💪 Mi Gimnasio</div>
+  <div class="navbar-links">
+    <a routerLink="/balance" routerLinkActive="active">Balance</a>
+    <a routerLink="/acceso" routerLinkActive="active">Acceso</a>
+    <a routerLink="/socios" routerLinkActive="active">Socios</a>
+    <a routerLink="/dashboard" routerLinkActive="active" class="link-estado">
+      Estado
+      <span class="badge-contador" *ngIf="themeService.sociosConProblemas() > 0">
+        {{ themeService.sociosConProblemas() }}
+      </span>
+    </a>
+    <button class="btn-theme" (click)="themeService.toggle()">
+      {{ themeService.isLightMode() ? '🌙 Oscuro' : '☀️ Claro' }}
+    </button>
+  </div>
+</nav>

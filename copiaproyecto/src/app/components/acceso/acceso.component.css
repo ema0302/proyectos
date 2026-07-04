@@ -1,0 +1,90 @@
+.container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 70vh;
+  justify-content: center;
+}
+
+h2 {
+  font-size: 48px;
+  color: var(--accent);
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  border-left: 6px solid var(--accent);
+  padding-left: 16px;
+  align-self: flex-start;
+}
+
+.input-container {
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.dni-input {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 24px;
+  text-align: center;
+  letter-spacing: 4px;
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+}
+
+.dni-input:focus {
+  border-color: var(--accent);
+}
+
+.resultado {
+  width: 100%;
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.resultado.activo {
+  background-color: #1a4a2a;
+  border: 3px solid #27ae60;
+}
+
+.resultado.vencido {
+  background-color: #4a1a1a;
+  border: 3px solid #e74c3c;
+}
+
+.icono {
+  font-size: 80px;
+  margin-bottom: 16px;
+}
+
+.nombre {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 2px;
+}
+
+.estado-texto {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.activo .estado-texto { color: #27ae60; }
+.vencido .estado-texto { color: #e74c3c; }
+
+.hint {
+  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-top: 20px;
+}

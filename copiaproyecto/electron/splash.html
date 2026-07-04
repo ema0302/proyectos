@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0f0f0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      user-select: none;
+    }
+
+    img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      margin-bottom: 32px;
+      animation: fadeIn 0.8s ease-in;
+    }
+
+    h1 {
+      font-size: 64px;
+      color: #f5a623;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      font-weight: 900;
+      animation: fadeIn 0.8s ease-in;
+    }
+
+    p {
+      font-size: 14px;
+      color: #555;
+      margin-top: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeIn 1.2s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <img src="assets/logo.png" alt="Logo" />
+  <h1>Mi Gimnasio</h1>
+  <p>Cargando...</p>
+</body>
+</html>

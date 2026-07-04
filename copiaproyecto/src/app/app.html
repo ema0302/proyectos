@@ -1,0 +1,4 @@
+<app-navbar />
+<div [@fadeAnimation]="getRouteState(outlet)">
+  <router-outlet #outlet="outlet" />
+</div>
